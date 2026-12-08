@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{% endblock %} · Classroom Attendance</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block scripts %}{% endblock %}
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="shell navigation" aria-label="Main navigation">
+        <a class="brand" href="{{ url_for('home') }}">Classroom Attendance</a>
+        {% block navigation %}
+          <a class="nav-link" href="{{ url_for('dashboard') }}">Teacher dashboard</a>
+        {% endblock %}
+      </nav>
+    </header>
+    <main class="shell {% block layout %}form-layout{% endblock %}">
+      {% block content %}{% endblock %}
+    </main>
+  </body>
+</html>

@@ -1,0 +1,66 @@
+{% extends "teacher.html" %}
+{% from "forms.html" import feedback, form_token %}
+{% block title %}Student roster{% endblock %}
+{% block content %}
+  <div class="page-heading heading-actions">
+    <div>
+      <h1>Student roster</h1>
+      <p>Manage the student IDs that can check in.</p>
+    </div>
+    <a class="button" href="{{ url_for('student_edit') }}">Add student</a>
+  </div>
+  {{ feedback() }}
+  <section class="panel" aria-label="Roster entries">
+    <form class="new-session roster-search" method="get" action="{{ url_for('roster') }}">
+      <div>
+        <label for="roster-query">Search by student ID, name, or department</label>
+        <input id="roster-query" type="search" name="q" value="{{ query }}" maxlength="100">
+      </div>
+      <button type="submit">Search</button>
+      {% if query %}
+        <a class="button secondary" href="{{ url_for('roster') }}">Clear search</a>
+      {% endif %}
+    </form>
+    {% if students %}
+      <div class="table-scroll table-flush">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Student ID</th>
+              <th scope="col">Name</th>
+              <th scope="col">Department</th>
+              <th scope="col">Status</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for student in students %}
+              <tr>
+                <td>{{ student.student_id }}</td>
+                <td>{{ student.name }}</td>
+                <td>{{ student.department }}</td>
+                <td>{{ 'Archived' if student.archived_at else 'Active' }}</td>
+                <td>
+                  <div class="inline-actions">
+                    <a href="{{ url_for('student_edit', student_id=student.student_id) }}"
+                       aria-label="Edit {{ student.student_id }}">Edit</a>
+                    <form method="post" action="{{ url_for('student_status', student_id=student.student_id) }}">
+                      {{ form_token() }}
+                      {% set action = 'restore' if student.archived_at else 'archive' %}
+                      <button class="nav-link" type="submit" name="action" value="{{ action }}"
+                              aria-label="{{ action|capitalize }} {{ student.student_id }}">{{ action|capitalize }}</button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% elif query %}
+      <p class="muted">No students match “{{ query }}”.</p>
+    {% else %}
+      <p class="muted">Add a student to get started.</p>
+    {% endif %}
+  </section>
+{% endblock %}

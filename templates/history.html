@@ -1,0 +1,46 @@
+{% extends "teacher.html" %}
+{% block title %}Session history{% endblock %}
+{% block content %}
+  <div class="page-heading">
+    <h1>Session history</h1>
+    <p>Review completed sessions and download their attendance records.</p>
+  </div>
+  <section class="panel" aria-label="Completed sessions">
+    {% if sessions %}
+      <div class="table-scroll table-flush">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Session</th>
+              <th scope="col">Code</th>
+              <th scope="col">Started (UTC)</th>
+              <th scope="col">Present</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for record in sessions %}
+              <tr>
+                <td><a href="{{ url_for('session_detail', session_id=record.id) }}">{{ record.title }}</a></td>
+                <td><code>{{ record.code }}</code></td>
+                <td>{{ record.started_at }}</td>
+                <td>{{ record.present }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="muted">There are no completed sessions on this page.</p>
+    {% endif %}
+    {% if page > 1 or next_page %}
+      <nav class="inline-actions pagination" aria-label="History pages">
+        {% if page > 1 %}
+          <a class="button secondary" href="{{ url_for('history', page=page - 1) }}">Previous</a>
+        {% endif %}
+        {% if next_page %}
+          <a class="button secondary" href="{{ url_for('history', page=page + 1) }}">Next</a>
+        {% endif %}
+      </nav>
+    {% endif %}
+  </section>
+{% endblock %}

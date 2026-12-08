@@ -1,0 +1,46 @@
+{% if attendance_session %}
+  <section class="panel records-panel" aria-labelledby="records-heading"
+           {% if active %}data-live-session="{{ attendance_session.id }}"
+           data-refresh-url="{{ url_for('dashboard', live=1) }}"{% endif %}>
+    <div class="records-heading">
+      <div>
+        <h2 id="records-heading">Attendance</h2>
+        <p class="muted" id="present-count" aria-live="polite">{{ records|length }} present</p>
+      </div>
+      <div class="inline-actions">
+        {% if active %}
+          <a class="button secondary" href="{{ url_for('dashboard') }}">Refresh list</a>
+        {% endif %}
+        <a class="button secondary" href="{{ url_for('session_export', session_id=attendance_session.id) }}">Download CSV</a>
+      </div>
+    </div>
+    <div id="attendance-results">
+      {% if records %}
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Student ID</th>
+                <th scope="col">Name</th>
+                <th scope="col">Department</th>
+                <th scope="col">Time (UTC)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for record in records %}
+                <tr>
+                  <td>{{ record.student_id }}</td>
+                  <td>{{ record.name }}</td>
+                  <td>{{ record.department }}</td>
+                  <td>{{ record.submitted_at[11:19] }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="empty-state">No students have checked in.</p>
+      {% endif %}
+    </div>
+  </section>
+{% endif %}

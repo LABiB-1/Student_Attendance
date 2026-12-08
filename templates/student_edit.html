@@ -1,0 +1,26 @@
+{% extends "teacher.html" %}
+{% from "forms.html" import feedback, form_token %}
+{% from "student_fields.html" import student_fields %}
+{% block title %}{{ 'Edit student' if editing else 'Add student' }}{% endblock %}
+{% block layout %}form-layout{% endblock %}
+{% block content %}
+  <div class="page-heading">
+    <h1>{{ 'Edit student' if editing else 'Add student' }}</h1>
+    <p>
+      {% if from_dashboard %}
+        <a href="{{ url_for('dashboard') }}">Back to dashboard</a>
+      {% else %}
+        <a href="{{ url_for('roster') }}">Back to roster</a>
+      {% endif %}
+    </p>
+  </div>
+  <form class="panel form-stack" method="post">
+    {{ form_token() }}
+    {{ feedback(error) }}
+    {% if from_dashboard %}
+      <input type="hidden" name="from_dashboard" value="1">
+    {% endif %}
+    {{ student_fields(student, editing) }}
+    <button type="submit">Save student</button>
+  </form>
+{% endblock %}

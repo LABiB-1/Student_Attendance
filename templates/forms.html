@@ -1,0 +1,12 @@
+{% macro form_token() %}
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+{% endmacro %}
+
+{% macro feedback(error=none) %}
+  {% if error %}
+    <p class="notice error" role="alert">{{ error }}</p>
+  {% endif %}
+  {% for category, message in get_flashed_messages(with_categories=true) %}
+    <p class="notice {{ category }}" role="{{ 'alert' if category == 'error' else 'status' }}">{{ message }}</p>
+  {% endfor %}
+{% endmacro %}

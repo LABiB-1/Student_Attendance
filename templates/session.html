@@ -1,0 +1,17 @@
+{% extends "teacher.html" %}
+{% block title %}{{ attendance_session.title }}{% endblock %}
+{% block content %}
+  <div class="page-heading">
+    <p class="status-pill {{ 'closed' if attendance_session.closed_at else 'open' }}">
+      {{ 'Closed' if attendance_session.closed_at else 'Open' }}
+    </p>
+    <h1>{{ attendance_session.title }}</h1>
+    <p>Code <strong>{{ attendance_session.code }}</strong> · Started {{ attendance_session.started_at }} UTC</p>
+    {% if attendance_session.closed_at %}
+      <p>Ended {{ attendance_session.closed_at }} UTC</p>
+    {% else %}
+      <p><a href="{{ url_for('dashboard') }}">Go to the live dashboard</a></p>
+    {% endif %}
+  </div>
+  {% include "attendance_panel.html" %}
+{% endblock %}

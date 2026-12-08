@@ -1,0 +1,17 @@
+{% macro student_fields(student=none, editing=false) %}
+  <div>
+    <label for="student-id">Student ID</label>
+    <input id="student-id" name="student_id" value="{{ student.student_id if student else '' }}"
+           type="text" maxlength="40" autocapitalize="characters" spellcheck="false"
+           {% if editing %}readonly{% endif %} required>
+  </div>
+  <div>
+    <label for="name">Name</label>
+    <input id="name" name="name" value="{{ student.name if student else '' }}" maxlength="100" required>
+  </div>
+  <div>
+    <label for="department">Department</label>
+    <input id="department" name="department"
+           value="{{ student.department if student else '' }}" maxlength="80" required>
+  </div>
+{% endmacro %}

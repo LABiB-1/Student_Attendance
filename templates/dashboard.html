@@ -1,0 +1,69 @@
+{% extends "teacher.html" %}
+{% from "forms.html" import feedback, form_token %}
+{% from "student_fields.html" import student_fields %}
+{% block title %}Teacher dashboard{% endblock %}
+{% block scripts %}
+  {% if active %}
+    <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+  {% endif %}
+{% endblock %}
+{% block content %}
+  <div class="page-heading">
+    <h1>Teacher dashboard</h1>
+    <p>Run a classroom check-in and see who’s here.</p>
+  </div>
+  {{ feedback() }}
+  <details class="panel quick-add">
+    <summary>Add a student</summary>
+    <form class="quick-add-form" method="post" action="{{ url_for('student_edit') }}">
+      {{ form_token() }}
+      <input type="hidden" name="from_dashboard" value="1">
+      {{ student_fields() }}
+      <button type="submit">Save student</button>
+    </form>
+  </details>
+  {% if active %}
+    <section class="panel active-session" aria-labelledby="session-heading">
+      <div class="session-main">
+        <p class="status-pill open">Open</p>
+        <h2 id="session-heading">{{ attendance_session.title }}</h2>
+        <div>
+          <span class="muted">Session code</span>
+          <p class="session-code">{{ attendance_session.code }}</p>
+        </div>
+        <p class="muted">Students can scan the QR code or enter this code on the same Wi-Fi network.</p>
+        <form method="post" action="{{ url_for('end_session', session_id=attendance_session.id) }}">
+          {{ form_token() }}
+          <button class="secondary" type="submit">End session</button>
+        </form>
+      </div>
+      <div class="qr-card">
+        <img src="{{ url_for('session_qr', session_id=attendance_session.id) }}"
+             width="168" height="168" alt="QR code for student check-in">
+        <a href="{{ student_url }}">Open student check-in</a>
+        {% if local_only %}
+          <p class="muted">Open this dashboard using the laptop’s Wi-Fi address to scan from a phone.</p>
+        {% endif %}
+      </div>
+    </section>
+  {% else %}
+    <section class="panel" aria-labelledby="session-heading">
+      <h2 id="session-heading">Start a session</h2>
+      <form class="new-session" method="post" action="{{ url_for('start_session') }}">
+        {{ form_token() }}
+        <div>
+          <label for="session-title">Session name</label>
+          <input type="text" name="title" id="session-title" maxlength="80"
+                 placeholder="e.g. Data Communication Lab">
+        </div>
+        <button type="submit">Start session</button>
+      </form>
+    </section>
+    {% if attendance_session %}
+      <p class="latest-session">Last closed session:
+        <a href="{{ url_for('session_detail', session_id=attendance_session.id) }}">{{ attendance_session.title }}</a>
+      </p>
+    {% endif %}
+  {% endif %}
+  {% include "attendance_panel.html" %}
+{% endblock %}

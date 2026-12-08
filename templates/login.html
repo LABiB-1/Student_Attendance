@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "forms.html" import feedback, form_token %}
+{% block title %}Teacher sign-in{% endblock %}
+{% block navigation %}
+  <a class="nav-link" href="{{ url_for('home') }}">Student check-in</a>
+{% endblock %}
+{% block content %}
+  <div class="page-heading">
+    <h1>Teacher sign-in</h1>
+    <p>Enter your teacher passcode to manage attendance.</p>
+  </div>
+  <form class="panel form-stack" method="post">
+    {{ form_token() }}
+    {{ feedback(error) }}
+    <div>
+      <label for="passcode">Teacher passcode</label>
+      <input id="passcode" name="passcode" type="password" autocomplete="current-password"
+             aria-describedby="passcode-help" required>
+      <p class="muted" id="passcode-help">On the host laptop, find <code>TEACHER_PASSCODE</code> in <code>instance/config.py</code>.</p>
+    </div>
+    <button type="submit">Sign in</button>
+  </form>
+{% endblock %}

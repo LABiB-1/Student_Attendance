@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "forms.html" import form_token %}
+{% block layout %}dashboard-layout{% endblock %}
+{% block navigation %}
+  <div class="teacher-links">
+    <a class="nav-link" href="{{ url_for('dashboard') }}"
+       {% if request.endpoint == 'dashboard' %}aria-current="page"{% endif %}>Dashboard</a>
+    <a class="nav-link" href="{{ url_for('roster') }}"
+       {% if request.endpoint in ('roster', 'student_edit') %}aria-current="page"{% endif %}>Roster</a>
+    <a class="nav-link" href="{{ url_for('history') }}"
+       {% if request.endpoint in ('history', 'session_detail') %}aria-current="page"{% endif %}>History</a>
+    <form method="post" action="{{ url_for('logout') }}">
+      {{ form_token() }}
+      <button class="nav-link" type="submit">Sign out</button>
+    </form>
+  </div>
+{% endblock %}

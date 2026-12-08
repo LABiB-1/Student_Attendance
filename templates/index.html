@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% from "forms.html" import feedback, form_token %}
+{% block title %}Mark attendance{% endblock %}
+{% block content %}
+  <div class="page-heading">
+    <h1>Mark attendance</h1>
+    {% if code %}
+      <p>Enter your student ID to check in to this session.</p>
+    {% else %}
+      <p>Enter the session code from your teacher and your student ID.</p>
+    {% endif %}
+  </div>
+  <form class="panel form-stack" method="post" action="{{ url_for('home') }}">
+    {{ form_token() }}
+    {{ feedback(error) }}
+    <div>
+      <label for="code">Session code</label>
+      <input id="code" name="code" value="{{ code|default('') }}" type="text"
+             maxlength="8" minlength="8" spellcheck="false" autocapitalize="characters"
+             autocomplete="off" required>
+    </div>
+    <div>
+      <label for="student-id">Student ID</label>
+      <input id="student-id" name="student_id" value="{{ student_id|default('') }}"
+             type="text" maxlength="40" spellcheck="false" autocapitalize="characters"
+             autocomplete="off" required>
+    </div>
+    <button type="submit">Submit attendance</button>
+  </form>
+{% endblock %}
